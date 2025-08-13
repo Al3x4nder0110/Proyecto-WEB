@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Gaming Edition</title>
+    <!-- Incluye Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Incluye Font Awesome para los iconos -->
+     <script src="JS/index.js"></script>
+     <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" href="logo_TS.jpg">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Contenedor del mensaje flotante (reemplaza alert()) -->
+    <div id="message-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-6 py-3 rounded-xl shadow-lg transition-all duration-300 transform scale-0 z-50">
+        <!-- El mensaje se insertará aquí -->
+    </div>
+
+    <!-- Header -->
+    <header class="bg-orange-500 shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" id="home-link" class="text-2xl font-bold text-white">TechStore</a>
+            <nav class="flex items-center space-x-6">
+                <a href="#" id="home-nav" class="text-white font-medium hover:text-black transition-colors duration-200">Inicio</a>
+                <a href="#" id="products-nav" class="text-white font-medium hover:text-black transition-colors duration-200">Modelos</a>
+                <a href="#" id="contact-nav" class="text-white font-medium hover:text-black transition-colors duration-200">Contacto</a>
+                <button id="cart-icon" aria-label="Abrir carrito de compras" class="relative p-2 rounded-full hover:bg-orange-400 transition-colors duration-200 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-black text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center opacity-0 transition-opacity duration-200">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto mt-8 px-4">
+        <!-- Sección de Inicio -->
+        <section id="home-section" class="flex flex-col items-center p-8 bg-gray-100 rounded-xl shadow-lg mb-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-orange-500 mb-4 animate-fade-in">Equípate para la victoria.</h1>
+                    <p class="text-lg sm:text-xl text-gray-700 mb-6">Encuentra la laptop gaming perfecta para dominar cualquier campo de batalla virtual.</p>
+                    <button id="shop-now-btn" class="bg-orange-500 text-white text-lg font-bold py-3 px-8 rounded-full shadow-md hover:bg-orange-600 transition-colors duration-200 transform hover:scale-105">
+                        Ver Modelos
+                    </button>
+                </div>
+                <!-- Video en lugar de la imagen estática -->
+                <div class="hidden md:block">
+                    <div class="w-full h-auto rounded-xl shadow-lg overflow-hidden">
+                    <iframe 
+                        class="w-full h-[400px]" 
+                        src="https://www.youtube.com/embed/TO_DfopYTYQ?autoplay=1&mute=1" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                </div>
+            </div>
+            
+            <div class="w-full mt-12 pt-8 border-t border-gray-300">
+                <h2 class="text-3xl font-bold text-center mb-6 text-gray-900">Recomendaciones para ti</h2>
+                <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Las tarjetas de recomendaciones se renderizarán aquí -->
+                </div>
+            </div>
+
+            <!-- Nueva sección: Oferta Destacada -->
+            <div class="w-full mt-12 pt-8 border-t border-gray-300">
+                <h2 class="text-3xl font-bold text-center mb-6 text-gray-900">Oferta Destacada</h2>
+                <div class="bg-gray-200 rounded-xl shadow-lg p-8 flex flex-col md:flex-row items-center gap-8">
+                    <img src="IMAGENES MARCAS/DELL/Dell G15.png" alt="Dell Alienware m16 con 20% de descuento, oferta destacada" class="w-full md:w-1/2 h-auto object-cover rounded-md">
+                    <div class="text-center md:text-left">
+                        <h3 class="text-3xl font-bold text-orange-500 mb-2">Dell Alienware M16 con 20% de descuento</h3>
+                        <p class="text-gray-700 text-lg mb-4">Aprovecha esta oferta por tiempo limitado y lleva tu experiencia de juego al siguiente nivel.</p>
+                        <button data-id="4" class="add-to-cart-btn bg-orange-500 text-white text-lg font-bold py-3 px-8 rounded-full shadow-md hover:bg-orange-600 transition-colors duration-200 transform hover:scale-105">
+                            Comprar ahora
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Sección de Marcas (oculto por defecto) -->
+        <section id="brands-section" class="hidden">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">Selecciona una Marca</h2>
+            <div id="brands-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Las tarjetas de marcas se renderizarán aquí -->
+            </div>
+        </section>
+        
+        <!-- Sección de Modelos (Productos por marca) -->
+        <section id="products-section" class="hidden">
+            <div class="flex items-center justify-between mb-8">
+                <button id="back-to-brands-btn" class="bg-gray-200 text-gray-900 px-4 py-2 rounded-xl font-medium hover:bg-gray-300 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Volver a Marcas
+                </button>
+                <h2 id="products-brand-title" class="text-3xl font-bold text-center text-gray-900">Modelos</h2>
+                <div></div> <!-- Spacer para centrar el título -->
+            </div>
+            <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Las tarjetas de productos se renderizarán aquí -->
+            </div>
+        </section>
+
+        <!-- Sección de Contacto -->
+        <section id="contact-section" class="hidden max-w-2xl mx-auto p-8 bg-gray-100 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">Contáctanos</h2>
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-gray-700 font-medium mb-1">Nombre</label>
+                    <input type="text" id="name" class="w-full px-4 py-2 bg-white border border-gray-300 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 transition-colors" placeholder="Tu nombre" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-700 font-medium mb-1">Correo Electrónico</label>
+                    <input type="email" id="email" class="w-full px-4 py-2 bg-white border border-gray-300 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 transition-colors" placeholder="tu.email@ejemplo.com" required>
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-700 font-medium mb-1">Mensaje</label>
+                    <textarea id="message" class="w-full px-4 py-2 bg-white border border-gray-300 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 transition-colors" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-orange-500 text-white font-bold py-3 rounded-xl shadow-md hover:bg-orange-600 transition-colors duration-200 transform hover:scale-105">
+                    Enviar Mensaje
+                </button>
+            </form>
+            <!-- Social Media Icons -->
+            <div class="flex justify-center mt-8 space-x-6">
+                <a href="https://facebook.com" target="_blank" aria-label="Visita nuestra página de Facebook" class="text-gray-500 hover:text-orange-500 transition-colors duration-200">
+                    <i class="fab fa-facebook-f text-3xl"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" aria-label="Visita nuestro perfil de Instagram" class="text-gray-500 hover:text-orange-500 transition-colors duration-200">
+                    <i class="fab fa-instagram text-3xl"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" aria-label="Visita nuestro perfil de Twitter" class="text-gray-500 hover:text-orange-500 transition-colors duration-200">
+                    <i class="fab fa-twitter text-3xl"></i>
+                </a>
+                <a href="https://wa.me/" target="_blank" aria-label="Contáctanos por WhatsApp" class="text-gray-500 hover:text-orange-500 transition-colors duration-200">
+                    <i class="fab fa-whatsapp text-3xl"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sidebar del Carrito -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-80 bg-gray-100 shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Carrito de Compras</h2>
+            <button id="close-cart" aria-label="Cerrar carrito" class="text-gray-500 hover:text-gray-900 transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div id="cart-items" class="space-y-4 overflow-y-auto h-[calc(100vh-16rem)]">
+            <!-- Los artículos del carrito se renderizarán aquí -->
+        </div>
+        <div class="mt-6 pt-4 border-t border-gray-300">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xl font-semibold text-gray-900">Total:</span>
+                <span id="cart-total" class="text-xl font-bold text-orange-500">$0.00</span>
+            </div>
+            <button id="checkout-button" class="w-full bg-orange-500 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:bg-orange-600 transition-colors duration-200 transform hover:scale-105">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Pie de página (Footer) -->
+    <footer class="bg-black text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">© 2025 TechStore. Todos los derechos reservados. Laptops de alta gama para profesionales, gamers y creadores.</p>
+        </div>
+    </footer> 
+</body>
+</html>
